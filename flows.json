@@ -1,0 +1,2841 @@
+[
+    {
+        "id": "98696f2ae87e0b9a",
+        "type": "tab",
+        "label": "Sensors",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "54ec3cb7889725a6",
+        "type": "tab",
+        "label": "Dashboard (UI only)",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "0c04f1cb7a3a2d99",
+        "type": "tab",
+        "label": "Actions",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "5d22f1aa78589d5d",
+        "type": "subflow",
+        "name": "Room Status Subflow",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 160,
+                "y": 220,
+                "wires": [
+                    {
+                        "id": "02b016ff5761abcc"
+                    }
+                ]
+            }
+        ],
+        "out": [],
+        "env": [
+            {
+                "name": "group",
+                "type": "ui-group",
+                "value": "",
+                "ui": {
+                    "icon": "font-awesome/fa-clone",
+                    "label": {
+                        "en-US": "Group"
+                    },
+                    "type": "conf-types"
+                }
+            }
+        ],
+        "meta": {},
+        "color": "#3FADB5",
+        "icon": "font-awesome/fa-thermometer-half"
+    },
+    {
+        "id": "2ff1795ecfdd6bc8",
+        "type": "subflow",
+        "name": "Room Settings Subflow",
+        "info": "",
+        "category": "",
+        "in": [],
+        "out": [],
+        "env": [
+            {
+                "name": "group",
+                "type": "ui-group",
+                "value": "",
+                "ui": {
+                    "icon": "font-awesome/fa-clone",
+                    "label": {
+                        "en-US": "Group"
+                    },
+                    "type": "conf-types"
+                }
+            },
+            {
+                "name": "room",
+                "type": "str",
+                "value": ""
+            }
+        ],
+        "meta": {},
+        "color": "#3FADB5",
+        "icon": "font-awesome/fa-cog"
+    },
+    {
+        "id": "10e78a89.5b4fd5",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "",
+        "usetls": false,
+        "compatmode": true,
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": ""
+    },
+    {
+        "id": "cfc01451099e1a23",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": true
+    },
+    {
+        "id": "60da168ce46aef94",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#ffffff"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "61121725afb9234f",
+        "type": "ui-page",
+        "name": "Room 1",
+        "ui": "cfc01451099e1a23",
+        "path": "/room1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "60da168ce46aef94",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 2,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "c021b80d75b2bc82",
+        "type": "ui-group",
+        "name": "Status",
+        "page": "61121725afb9234f",
+        "width": "6",
+        "height": "6",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "1e7a0ef64567fb17",
+        "type": "ui-page",
+        "name": "Control Panel",
+        "ui": "cfc01451099e1a23",
+        "path": "/admin",
+        "icon": "cog",
+        "layout": "grid",
+        "theme": "60da168ce46aef94",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "3c100310ce037b63",
+        "type": "ui-group",
+        "name": "General configuration",
+        "page": "1e7a0ef64567fb17",
+        "width": "7",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "2f7471bc8b448d82",
+        "type": "ui-group",
+        "name": "Settings",
+        "page": "61121725afb9234f",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "81b0224a0d072ce3",
+        "type": "ui-spacer",
+        "group": "c021b80d75b2bc82",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 2,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "e773b45ef64d25be",
+        "type": "ui-spacer",
+        "group": "c021b80d75b2bc82",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 3,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "c2265814f86570e5",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.26.0",
+            "node-red-contrib-aws": "0.7.0",
+            "@cgjgh/node-red-dashboard-2-ui-scheduler": "3.3.4",
+            "node-red-node-ping": "0.3.3"
+        }
+    },
+    {
+        "id": "85efb7af9c5e88a4",
+        "type": "ui-page",
+        "name": "Room 2",
+        "ui": "cfc01451099e1a23",
+        "path": "/room2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "60da168ce46aef94",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "64047c4ea5cd9005",
+        "type": "ui-page",
+        "name": "Room 3",
+        "ui": "cfc01451099e1a23",
+        "path": "/room3",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "60da168ce46aef94",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 4,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "8fbd8103ca8237a5",
+        "type": "ui-group",
+        "name": "Status",
+        "page": "85efb7af9c5e88a4",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "8a25cc06df362079",
+        "type": "ui-group",
+        "name": "Status",
+        "page": "64047c4ea5cd9005",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "e3f4dc8b158ef6a5",
+        "type": "ui-group",
+        "name": "Settings",
+        "page": "85efb7af9c5e88a4",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "8379279e22286980",
+        "type": "ui-group",
+        "name": "Settings",
+        "page": "64047c4ea5cd9005",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "a9d55812fdd43f16",
+        "type": "ui-group",
+        "name": "Scheduling",
+        "page": "1e7a0ef64567fb17",
+        "width": "7",
+        "height": "4",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "e9b0a9b9ab937fe1",
+        "type": "ui-group",
+        "name": "Baseline temperatures",
+        "page": "1e7a0ef64567fb17",
+        "width": "7",
+        "height": "2",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "9a41808ac07f16bd",
+        "type": "ui-spacer",
+        "group": "e9b0a9b9ab937fe1",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 2,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "c762020d3bf220e1",
+        "type": "ui-spacer",
+        "group": "3c100310ce037b63",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 3,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "4988d8fefcf16de5",
+        "type": "ui-group",
+        "name": "Temperature override",
+        "page": "1e7a0ef64567fb17",
+        "width": "7",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "f23dfcfd8dbeb6a1",
+        "type": "amazon config",
+        "name": "AWS",
+        "region": "ap-southeast-2",
+        "proxyRequired": false,
+        "proxy": ""
+    },
+    {
+        "id": "3d61683839d00382",
+        "type": "ui-text",
+        "z": "5d22f1aa78589d5d",
+        "group": "${group}",
+        "order": 1,
+        "width": "3",
+        "height": "3",
+        "name": "Temperature",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": true,
+        "font": "Gill Sans,Geneva,sans-serif",
+        "fontSize": "49",
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 770,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "0dcab073b47278ae",
+        "type": "ui-chart",
+        "z": "5d22f1aa78589d5d",
+        "group": "${group}",
+        "name": "",
+        "label": "Temperature over time",
+        "order": "3",
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "HH:mm",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Temp",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "10",
+        "ymax": "35",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "2",
+        "showLegend": false,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "6",
+        "height": "6",
+        "className": "",
+        "interpolation": "bezier",
+        "x": 600,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3ba8ce4b5eecda1e",
+        "type": "template",
+        "z": "5d22f1aa78589d5d",
+        "name": "Add °C to temp",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "{{payload}}°C",
+        "output": "str",
+        "x": 580,
+        "y": 80,
+        "wires": [
+            [
+                "3d61683839d00382"
+            ]
+        ]
+    },
+    {
+        "id": "02b016ff5761abcc",
+        "type": "switch",
+        "z": "5d22f1aa78589d5d",
+        "name": "Reading Type",
+        "property": "type",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "temp",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "humidity",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "motion",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 3,
+        "x": 300,
+        "y": 220,
+        "wires": [
+            [
+                "0dcab073b47278ae",
+                "3ba8ce4b5eecda1e"
+            ],
+            [
+                "ec4eda4773704dcf"
+            ],
+            [
+                "72bc04c4cc4a8d21"
+            ]
+        ]
+    },
+    {
+        "id": "ec4eda4773704dcf",
+        "type": "ui-gauge",
+        "z": "5d22f1aa78589d5d",
+        "name": "Humidity gauge",
+        "group": "${group}",
+        "order": "2",
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "3",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "%",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "60",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "80",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 580,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cf9485e53cc57e03",
+        "type": "ui-text",
+        "z": "5d22f1aa78589d5d",
+        "group": "${group}",
+        "order": "4",
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "State",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 830,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "72bc04c4cc4a8d21",
+        "type": "function",
+        "z": "5d22f1aa78589d5d",
+        "name": "Translate occupation status",
+        "func": "if (msg.payload == true) {\n    msg.payload = \"Occupied\"\n}\nelse {\n    msg.payload = \"Unoccupied\"\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 280,
+        "wires": [
+            [
+                "cf9485e53cc57e03"
+            ]
+        ]
+    },
+    {
+        "id": "2659fc33841b5ddd",
+        "type": "ui-button",
+        "z": "2ff1795ecfdd6bc8",
+        "group": "${group}",
+        "name": "Submit offset update",
+        "label": "Update",
+        "order": 4,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "submit",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 560,
+        "y": 460,
+        "wires": [
+            [
+                "bf6c39fbf99a35e1"
+            ]
+        ]
+    },
+    {
+        "id": "a39a912c8d7949bd",
+        "type": "ui-slider",
+        "z": "2ff1795ecfdd6bc8",
+        "group": "${group}",
+        "name": "Temp offset",
+        "label": "Temp offset",
+        "tooltip": "",
+        "order": 1,
+        "width": "5",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "value",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "false",
+        "min": "-5",
+        "max": "5",
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 590,
+        "y": 400,
+        "wires": [
+            [
+                "bf6c39fbf99a35e1"
+            ]
+        ]
+    },
+    {
+        "id": "bf6c39fbf99a35e1",
+        "type": "function",
+        "z": "2ff1795ecfdd6bc8",
+        "name": "Handle change/submit",
+        "func": "// Update interval\nif (msg.topic == \"value\") {\n    context.set('value', msg.payload);\n    return null\n}\nelse if (msg.topic == \"submit\") {\n    // Submit current interval\n    let value = context.get('value');\n    if (value !== null) {\n        msg.room = env.get(\"room\");\n        msg.payload = value;\n        return msg;\n    } else {\n        return null;\n    }\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 420,
+        "wires": [
+            [
+                "b76dc00b4eb00eb6"
+            ]
+        ]
+    },
+    {
+        "id": "0ab4fda22fbb43eb",
+        "type": "function",
+        "z": "2ff1795ecfdd6bc8",
+        "name": "Set initial values from settings",
+        "func": "let settings = global.get(\"settings\");\nconst room = env.get(\"room\");\n\nsettings[room] = settings[room] ?? {};\nmsg.payload = settings[room].tempOffset ?? 0;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 400,
+        "wires": [
+            [
+                "a39a912c8d7949bd"
+            ]
+        ]
+    },
+    {
+        "id": "f928fca3a9c54223",
+        "type": "inject",
+        "z": "2ff1795ecfdd6bc8",
+        "name": "Initialise",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "str",
+        "x": 120,
+        "y": 400,
+        "wires": [
+            [
+                "0ab4fda22fbb43eb"
+            ]
+        ]
+    },
+    {
+        "id": "1a16aa58100e9cf4",
+        "type": "json",
+        "z": "2ff1795ecfdd6bc8",
+        "name": "",
+        "property": "payload",
+        "action": "str",
+        "pretty": false,
+        "x": 810,
+        "y": 600,
+        "wires": [
+            [
+                "92d1f910da065fc4",
+                "4e3f836789745bd9"
+            ]
+        ]
+    },
+    {
+        "id": "92d1f910da065fc4",
+        "type": "file",
+        "z": "2ff1795ecfdd6bc8",
+        "name": "Write to settings file",
+        "filename": ".node-red/projects/SIT314-temp-control/settings.json",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 1010,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b76dc00b4eb00eb6",
+        "type": "function",
+        "z": "2ff1795ecfdd6bc8",
+        "name": "Update settings variable\\n with new offset",
+        "func": "let settings = global.get(\"settings\");\nconst room = msg.room;\n\n// Create room setting if it doesn't exist yet\nif (!settings[room]) {\n    settings[room] = {};\n}\n\n// Set temp offset\nsettings[room].tempOffset = msg.payload;\nsettings.lastUpdated = new Date().toISOString();\nglobal.set(\"settings\", settings);\n\nmsg.payload = settings;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 600,
+        "wires": [
+            [
+                "1a16aa58100e9cf4"
+            ]
+        ]
+    },
+    {
+        "id": "4e3f836789745bd9",
+        "type": "debug",
+        "z": "2ff1795ecfdd6bc8",
+        "name": "Send to AWS",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 990,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "f2d949901846c58b",
+        "type": "function",
+        "z": "98696f2ae87e0b9a",
+        "name": "Set details for filtering",
+        "func": "let parts = msg.topic.split('/');\nmsg.building = parts[0];\nmsg.room = parts[1];\nmsg.device = parts[2];\nmsg.type = parts[3];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 320,
+        "wires": [
+            [
+                "6b06f5dd76f91f0f"
+            ]
+        ]
+    },
+    {
+        "id": "7c64f68ccbbc0684",
+        "type": "switch",
+        "z": "98696f2ae87e0b9a",
+        "name": "Filter reading type",
+        "property": "type",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "humidity",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "temp",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "motion",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "hvacTemp",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 4,
+        "x": 1150,
+        "y": 480,
+        "wires": [
+            [
+                "f6c7891f5a5c3a7c"
+            ],
+            [
+                "f6c7891f5a5c3a7c"
+            ],
+            [
+                "4fb922cf65a6c424"
+            ],
+            [
+                "f6c7891f5a5c3a7c"
+            ]
+        ],
+        "outputLabels": [
+            "Temp",
+            "Hum",
+            "Motion",
+            null
+        ]
+    },
+    {
+        "id": "7b8189963482ce21",
+        "type": "change",
+        "z": "98696f2ae87e0b9a",
+        "name": "Set timestamp",
+        "rules": [
+            {
+                "t": "set",
+                "p": "timestamp",
+                "pt": "msg",
+                "to": "",
+                "tot": "date"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1200,
+        "y": 320,
+        "wires": [
+            [
+                "f2d949901846c58b"
+            ]
+        ]
+    },
+    {
+        "id": "4fb922cf65a6c424",
+        "type": "function",
+        "z": "98696f2ae87e0b9a",
+        "name": "Update room occupancy",
+        "func": "const motionDetected = msg.payload;\nconst lastReadings = global.get('lastReadings');\nconst motionInterval = (global.get('motionInterval') ?? 5) * 60 * 1000;\n\nlet currentRoom = lastReadings[msg.room];\n\n// Meant to be unoccupied but motion detected\nif (!currentRoom.occupied && motionDetected) {\n    lastReadings[msg.room].occupied = true;\n    lastReadings[msg.room].lastMotionTime = msg.timestamp;\n    global.set('lastReadings', lastReadings);\n    msg.payload = true;\n    return msg;\n}\n// Meant to be occupied but no motion detected\nelse if (currentRoom.occupied && !motionDetected) {\n    // Past time threshold - Set unoccupied\n    if (currentRoom.lastMotionTime < Date.now() - motionInterval) {\n        lastReadings[msg.room].occupied = false;\n        global.set('lastReadings', lastReadings);\n        msg.payload = false;\n        return msg;\n    }\n}\n// Occupied - More motion detected\nelse if (currentRoom.occupied) {\n    lastReadings[msg.room].lastMotionTime = msg.timestamp;\n    global.set('lastReadings', lastReadings);\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1410,
+        "y": 500,
+        "wires": [
+            [
+                "963757ec3228c4b4"
+            ]
+        ]
+    },
+    {
+        "id": "a90d98019b609320",
+        "type": "link out",
+        "z": "98696f2ae87e0b9a",
+        "name": "DHT reading to dashboard",
+        "mode": "link",
+        "links": [
+            "5fa2f73695b1841a"
+        ],
+        "x": 1720,
+        "y": 440,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "7e55af36e583a7b5",
+        "type": "mqtt in",
+        "z": "98696f2ae87e0b9a",
+        "name": "All Sensors",
+        "topic": "building_01/+/esp_32/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "10e78a89.5b4fd5",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 950,
+        "y": 320,
+        "wires": [
+            [
+                "7b8189963482ce21"
+            ]
+        ]
+    },
+    {
+        "id": "f6c7891f5a5c3a7c",
+        "type": "function",
+        "z": "98696f2ae87e0b9a",
+        "name": "Update latest reading for room",
+        "func": "let lastReadings = global.get('lastReadings');\n\nlastReadings[msg.room][msg.type] = msg.payload;\nglobal.set('lastReadings', lastReadings);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1430,
+        "y": 440,
+        "wires": [
+            [
+                "a90d98019b609320"
+            ]
+        ]
+    },
+    {
+        "id": "963757ec3228c4b4",
+        "type": "link out",
+        "z": "98696f2ae87e0b9a",
+        "name": "Occupancy to dashboard",
+        "mode": "link",
+        "links": [
+            "5fa2f73695b1841a"
+        ],
+        "x": 1670,
+        "y": 500,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "6b06f5dd76f91f0f",
+        "type": "function",
+        "z": "98696f2ae87e0b9a",
+        "name": "Initialise room variables",
+        "func": "const lastReadings = global.get('lastReadings') ?? {};\n\n// Initialise variables\nif (!lastReadings[msg.room]) {\n    lastReadings[msg.room] = {\n        occupied: false,\n        lastMotionTime: msg.timestamp,\n        temp: 20,\n        humidity: 50,\n        hvacTemp: 20\n    };\n}\n\nglobal.set('lastReadings', lastReadings);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1670,
+        "y": 320,
+        "wires": [
+            [
+                "7c64f68ccbbc0684"
+            ]
+        ]
+    },
+    {
+        "id": "2e6ff57b36ca50ff",
+        "type": "inject",
+        "z": "98696f2ae87e0b9a",
+        "name": "Room 1 HVAC Sensor",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "building_01/room_01/hvac/hvacTemp",
+        "payload": "$floor(($random() * (25 - 15)) + 15)",
+        "payloadType": "jsonata",
+        "x": 910,
+        "y": 160,
+        "wires": [
+            [
+                "7b8189963482ce21"
+            ]
+        ]
+    },
+    {
+        "id": "d48822b8f1c14f6e",
+        "type": "inject",
+        "z": "98696f2ae87e0b9a",
+        "name": "Room 2 HVAC Sensor",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "building_01/room_02/hvac/hvacTemp",
+        "payload": "$floor(($random() * (25 - 15)) + 15)",
+        "payloadType": "jsonata",
+        "x": 910,
+        "y": 200,
+        "wires": [
+            [
+                "7b8189963482ce21"
+            ]
+        ]
+    },
+    {
+        "id": "2acb45e50846ef95",
+        "type": "inject",
+        "z": "98696f2ae87e0b9a",
+        "name": "Room 3 HVAC Sensor",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "building_01/room_03/hvac/hvacTemp",
+        "payload": "$floor(($random() * (25 - 15)) + 15)",
+        "payloadType": "jsonata",
+        "x": 910,
+        "y": 240,
+        "wires": [
+            [
+                "7b8189963482ce21"
+            ]
+        ]
+    },
+    {
+        "id": "b4779bd7af0711da",
+        "type": "ui-slider",
+        "z": "54ec3cb7889725a6",
+        "group": "3c100310ce037b63",
+        "name": "Update interval",
+        "label": "Update interval",
+        "tooltip": "",
+        "order": 1,
+        "width": "5",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "readInterval",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "false",
+        "min": "0",
+        "max": "60",
+        "step": "5",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 1560,
+        "y": 560,
+        "wires": [
+            [
+                "65932c8d86fc0971"
+            ]
+        ]
+    },
+    {
+        "id": "543048c005f5cf07",
+        "type": "subflow:5d22f1aa78589d5d",
+        "z": "54ec3cb7889725a6",
+        "name": "Room 1 Status",
+        "env": [
+            {
+                "name": "group",
+                "value": "c021b80d75b2bc82",
+                "type": "conf-type"
+            },
+            {
+                "key": "DB2_SF_ORDER",
+                "value": "1",
+                "type": "str"
+            }
+        ],
+        "x": 1600,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "5fa2f73695b1841a",
+        "type": "link in",
+        "z": "54ec3cb7889725a6",
+        "name": "Sensor reading in",
+        "links": [
+            "963757ec3228c4b4",
+            "a90d98019b609320"
+        ],
+        "x": 1120,
+        "y": 340,
+        "wires": [
+            [
+                "c8fb5d9bd61085e9"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "c8fb5d9bd61085e9",
+        "type": "switch",
+        "z": "54ec3cb7889725a6",
+        "name": "Room selector",
+        "property": "room",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "room_01",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "room_02",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "room_03",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 3,
+        "x": 1340,
+        "y": 340,
+        "wires": [
+            [
+                "543048c005f5cf07"
+            ],
+            [
+                "5b44c8238937822b"
+            ],
+            [
+                "884f382f2e95a1a2"
+            ]
+        ]
+    },
+    {
+        "id": "5b44c8238937822b",
+        "type": "subflow:5d22f1aa78589d5d",
+        "z": "54ec3cb7889725a6",
+        "name": "Room 2 Status",
+        "env": [
+            {
+                "name": "group",
+                "value": "8fbd8103ca8237a5",
+                "type": "conf-type"
+            },
+            {
+                "key": "DB2_SF_ORDER",
+                "value": "1",
+                "type": "str"
+            }
+        ],
+        "x": 1600,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "884f382f2e95a1a2",
+        "type": "subflow:5d22f1aa78589d5d",
+        "z": "54ec3cb7889725a6",
+        "name": "Room 3 Status",
+        "env": [
+            {
+                "name": "group",
+                "value": "8a25cc06df362079",
+                "type": "conf-type"
+            },
+            {
+                "key": "DB2_SF_ORDER",
+                "value": "1",
+                "type": "str"
+            }
+        ],
+        "x": 1600,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "46aca487be12d302",
+        "type": "subflow:2ff1795ecfdd6bc8",
+        "z": "54ec3cb7889725a6",
+        "name": "Room 1 Settings",
+        "env": [
+            {
+                "name": "group",
+                "value": "2f7471bc8b448d82",
+                "type": "conf-type"
+            },
+            {
+                "name": "room",
+                "value": "room_01",
+                "type": "str"
+            },
+            {
+                "key": "DB2_SF_ORDER",
+                "value": 1,
+                "type": "str"
+            }
+        ],
+        "x": 1800,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "6f9fb95efeabab54",
+        "type": "subflow:2ff1795ecfdd6bc8",
+        "z": "54ec3cb7889725a6",
+        "name": "Room 2 Settings",
+        "env": [
+            {
+                "name": "group",
+                "value": "e3f4dc8b158ef6a5",
+                "type": "conf-type"
+            },
+            {
+                "name": "room",
+                "value": "room_02",
+                "type": "str"
+            },
+            {
+                "key": "DB2_SF_ORDER",
+                "value": "1",
+                "type": "str"
+            }
+        ],
+        "x": 1800,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "8a453b3bed7ca407",
+        "type": "subflow:2ff1795ecfdd6bc8",
+        "z": "54ec3cb7889725a6",
+        "name": "Room 3 Settings",
+        "env": [
+            {
+                "name": "group",
+                "value": "8379279e22286980",
+                "type": "conf-type"
+            },
+            {
+                "name": "room",
+                "value": "room_03",
+                "type": "str"
+            },
+            {
+                "key": "DB2_SF_ORDER",
+                "value": "1",
+                "type": "str"
+            }
+        ],
+        "x": 1800,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "0365fd0c8070b7c3",
+        "type": "comment",
+        "z": "54ec3cb7889725a6",
+        "name": "Room pages",
+        "info": "",
+        "x": 1110,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "8d7eaa2556c7058b",
+        "type": "comment",
+        "z": "54ec3cb7889725a6",
+        "name": "Control panel",
+        "info": "",
+        "x": 1130,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "bc1b2076a8091c6d",
+        "type": "ui-scheduler",
+        "z": "54ec3cb7889725a6",
+        "name": "Scheduler",
+        "group": "a9d55812fdd43f16",
+        "order": 1,
+        "label": "Set schedules",
+        "width": 6,
+        "height": "6",
+        "outputField": "payload",
+        "locale": "en",
+        "timeZone": "",
+        "use24HourFormat": false,
+        "storeName": "local_file_system",
+        "commandResponseMsgOutput": "output2",
+        "defaultLocation": "-37.81558831580345 144.9597930908203",
+        "defaultLocationType": "fixed",
+        "sendStateInterval": 60,
+        "sendActiveState": true,
+        "sendInactiveState": false,
+        "topics": [
+            "Topic 1"
+        ],
+        "customPayloads": [
+            {
+                "label": "warmup",
+                "value": "warmup",
+                "type": "str",
+                "id": "484b1c120b74bea9"
+            },
+            {
+                "label": "workday",
+                "value": "workday",
+                "type": "str",
+                "id": "cee857f2d7e54ce0"
+            },
+            {
+                "label": "evening",
+                "value": "evening",
+                "type": "str",
+                "id": "074f1f4a9f811f35"
+            },
+            {
+                "label": "night",
+                "value": "night",
+                "type": "str",
+                "id": "a8bac5cc92f19118"
+            },
+            {
+                "label": "vacant",
+                "value": "vacant",
+                "type": "str",
+                "id": "ad9b7655b4415aac"
+            }
+        ],
+        "outputs": 2,
+        "options": [],
+        "uiOptionTime": true,
+        "uiOptionSolar": true,
+        "uiOptionCron": true,
+        "uiOptionMinute": true,
+        "uiOptionHour": true,
+        "uiOptionDay": true,
+        "uiOptionWeek": true,
+        "uiOptionMonth": true,
+        "uiOptionYear": true,
+        "uiOptionTopic": false,
+        "uiOptionTimespan": true,
+        "uiOptionCustomOutput": true,
+        "uiOptionNewTimePicker": false,
+        "x": 1320,
+        "y": 820,
+        "wires": [
+            [],
+            [
+                "e1ef9e98e2a4c1d5"
+            ]
+        ]
+    },
+    {
+        "id": "bf35f5226db580c1",
+        "type": "ui-slider",
+        "z": "54ec3cb7889725a6",
+        "group": "3c100310ce037b63",
+        "name": "Humidity",
+        "label": "Humidity",
+        "tooltip": "",
+        "order": 2,
+        "width": "5",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "targetHumidity",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "false",
+        "min": "35",
+        "max": "55",
+        "step": "5",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 1580,
+        "y": 620,
+        "wires": [
+            [
+                "65932c8d86fc0971"
+            ]
+        ]
+    },
+    {
+        "id": "65932c8d86fc0971",
+        "type": "link out",
+        "z": "54ec3cb7889725a6",
+        "name": "Change setting",
+        "mode": "link",
+        "links": [
+            "e94cada679db3ac2"
+        ],
+        "x": 1920,
+        "y": 640,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "4476178dd1a28ebc",
+        "type": "ui-form",
+        "z": "54ec3cb7889725a6",
+        "name": "",
+        "group": "e9b0a9b9ab937fe1",
+        "label": "Adjust temperatures",
+        "order": 3,
+        "width": "0",
+        "height": "0",
+        "options": [
+            {
+                "label": "Schedule",
+                "key": "name",
+                "type": "dropdown",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Temperature",
+                "key": "value",
+                "type": "number",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "name": "",
+            "value": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "clear",
+        "resetOnSubmit": true,
+        "topic": "setScheduleTemp",
+        "topicType": "str",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [
+            {
+                "dropdown": "name",
+                "value": "warmup",
+                "label": "Warm up"
+            },
+            {
+                "dropdown": "name",
+                "value": "workday",
+                "label": "Workday"
+            },
+            {
+                "dropdown": "name",
+                "value": "evening",
+                "label": "Evening"
+            },
+            {
+                "dropdown": "name",
+                "value": "night",
+                "label": "Night/early morning"
+            },
+            {
+                "dropdown": "name",
+                "value": "vacant",
+                "label": "Vacant"
+            }
+        ],
+        "x": 1540,
+        "y": 900,
+        "wires": [
+            [
+                "65932c8d86fc0971"
+            ]
+        ]
+    },
+    {
+        "id": "1a2af2bbb31136b1",
+        "type": "ui-table",
+        "z": "54ec3cb7889725a6",
+        "group": "e9b0a9b9ab937fe1",
+        "name": "Target Temperatures",
+        "label": "",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "x": 1540,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "838b7046f9cb2eb8",
+        "type": "ui-slider",
+        "z": "54ec3cb7889725a6",
+        "group": "4988d8fefcf16de5",
+        "name": "Temperature override",
+        "label": "",
+        "tooltip": "",
+        "order": 1,
+        "width": "5",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "overrideTemp",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "false",
+        "min": "15",
+        "max": "30",
+        "step": "1",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 1540,
+        "y": 680,
+        "wires": [
+            [
+                "65932c8d86fc0971"
+            ]
+        ]
+    },
+    {
+        "id": "2f1e3e19fb879f0c",
+        "type": "ui-switch",
+        "z": "54ec3cb7889725a6",
+        "name": "Apply",
+        "label": "Apply override",
+        "group": "4988d8fefcf16de5",
+        "order": 2,
+        "width": "1",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "doOverride",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1590,
+        "y": 740,
+        "wires": [
+            [
+                "65932c8d86fc0971"
+            ]
+        ]
+    },
+    {
+        "id": "4631effdf73e1989",
+        "type": "template",
+        "z": "54ec3cb7889725a6",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "json",
+        "syntax": "mustache",
+        "template": "[\n    {\n        \"Schedule\": \"Warmup\",\n        \"Temp\": \"{{payload.scheduleTemps.warmup}}\"\n    },\n    {\n        \"Schedule\": \"Workday\",\n        \"Temp\": \"{{payload.scheduleTemps.workday}}\"\n    },\n    {\n        \"Schedule\": \"Evening\",\n        \"Temp\": \"{{payload.scheduleTemps.evening}}\"\n    },\n    {\n        \"Schedule\": \"Night\",\n        \"Temp\": \"{{payload.scheduleTemps.night}}\"\n    },\n    {\n        \"Schedule\": \"Vacant\",\n        \"Temp\": \"{{payload.scheduleTemps.vacant}}\"\n    }\n]",
+        "output": "json",
+        "x": 1320,
+        "y": 960,
+        "wires": [
+            [
+                "1a2af2bbb31136b1"
+            ]
+        ]
+    },
+    {
+        "id": "e1ef9e98e2a4c1d5",
+        "type": "change",
+        "z": "54ec3cb7889725a6",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "currentSchedule",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1570,
+        "y": 820,
+        "wires": [
+            [
+                "65932c8d86fc0971"
+            ]
+        ]
+    },
+    {
+        "id": "db38ef149bb339de",
+        "type": "inject",
+        "z": "54ec3cb7889725a6",
+        "name": "Initialise",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "settings",
+        "payloadType": "global",
+        "x": 1120,
+        "y": 1000,
+        "wires": [
+            [
+                "4631effdf73e1989"
+            ]
+        ]
+    },
+    {
+        "id": "4caaae394e1b89f9",
+        "type": "link in",
+        "z": "54ec3cb7889725a6",
+        "name": "New settings",
+        "links": [
+            "47db3f90fc860f97"
+        ],
+        "x": 1110,
+        "y": 900,
+        "wires": [
+            [
+                "4631effdf73e1989"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "9cec0b18d80ea07f",
+        "type": "link in",
+        "z": "54ec3cb7889725a6",
+        "name": "Settings initialised",
+        "links": [
+            "e194407fe6b1b42e"
+        ],
+        "x": 1150,
+        "y": 640,
+        "wires": [
+            [
+                "051f8c57c5f8849b",
+                "926853c3ad22cde5",
+                "1bda637fa2fd274d",
+                "a13d9f934001705b"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "051f8c57c5f8849b",
+        "type": "change",
+        "z": "54ec3cb7889725a6",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.readInterval",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1385,
+        "y": 560,
+        "wires": [
+            [
+                "b4779bd7af0711da"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "926853c3ad22cde5",
+        "type": "change",
+        "z": "54ec3cb7889725a6",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.humidity",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1385,
+        "y": 620,
+        "wires": [
+            [
+                "bf35f5226db580c1"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "1bda637fa2fd274d",
+        "type": "change",
+        "z": "54ec3cb7889725a6",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.overrideTemp",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1385,
+        "y": 680,
+        "wires": [
+            [
+                "838b7046f9cb2eb8"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "a13d9f934001705b",
+        "type": "change",
+        "z": "54ec3cb7889725a6",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.doOverride",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1385,
+        "y": 740,
+        "wires": [
+            [
+                "2f1e3e19fb879f0c"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "c9d8426bf8b533b8",
+        "type": "inject",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "On Startup",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 870,
+        "y": 200,
+        "wires": [
+            [
+                "c0dd683e46c02f3f",
+                "35dd01806d641a11"
+            ]
+        ]
+    },
+    {
+        "id": "c0dd683e46c02f3f",
+        "type": "file in",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Settings file",
+        "filename": ".node-red/projects/SIT314-temp-control/settings.json",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 1090,
+        "y": 280,
+        "wires": [
+            [
+                "eb4758b4cca9d06c"
+            ]
+        ]
+    },
+    {
+        "id": "f124a499c1310894",
+        "type": "function",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Settings to global variable",
+        "func": "// Extract both objects\nlet local = msg.local;\nlet cloud = msg.cloud;\n\n// Convert lastUpdated to Date objects for comparison\nlet localDate = new Date(local.lastUpdated);\nlet cloudDate = new Date(cloud.lastUpdated);\n\n// Pick the newer one\nmsg.payload = (localDate > cloudDate) ? local : cloud;\ndelete msg.cloud;\ndelete msg.local;\n\n// Set as global variable\nglobal.set(\"settings\", msg.payload);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1790,
+        "y": 300,
+        "wires": [
+            [
+                "e194407fe6b1b42e"
+            ]
+        ]
+    },
+    {
+        "id": "947783e96933ab11",
+        "type": "mqtt out",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Set sensor read interval",
+        "topic": "building_01/all/esp_32/config/DHT_read_interval",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "10e78a89.5b4fd5",
+        "x": 1490,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "44de4f42254fa4f1",
+        "type": "function",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Seconds -> Milliseconds",
+        "func": "// Convert from seconds to ms\nconst seconds = msg.payload;\nmsg.payload = seconds * 1000;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Code added here will be run once\n// whenever the node is started.\ncontext.set(\"value\", 5000);",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 740,
+        "wires": [
+            [
+                "947783e96933ab11"
+            ]
+        ]
+    },
+    {
+        "id": "6bcb170967270ae6",
+        "type": "function",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Local Actuation",
+        "func": "const settings = global.get('settings');\nconst lastReadings = global.get('lastReadings');\nconst actuation = global.get('actuationLogic');\n\nmsg.payload = actuation(settings, lastReadings);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1520,
+        "y": 1200,
+        "wires": [
+            [
+                "fcf3866ab73bb4f0"
+            ]
+        ]
+    },
+    {
+        "id": "ae10d9f1b2ddfc2a",
+        "type": "inject",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Every 5 minutes",
+        "props": [],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "30",
+        "topic": "",
+        "x": 770,
+        "y": 1200,
+        "wires": [
+            [
+                "1139b1d6e56429e4"
+            ]
+        ]
+    },
+    {
+        "id": "39c9c572b49079f0",
+        "type": "json",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "",
+        "property": "payload",
+        "action": "str",
+        "pretty": false,
+        "x": 1290,
+        "y": 880,
+        "wires": [
+            [
+                "a9128608a2e1e14b"
+            ]
+        ]
+    },
+    {
+        "id": "a9128608a2e1e14b",
+        "type": "file",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Write to settings file",
+        "filename": ".node-red/projects/SIT314-temp-control/settings.json",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 1470,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fcf3866ab73bb4f0",
+        "type": "debug",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "HVAC via Modbus",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1850,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "e94cada679db3ac2",
+        "type": "link in",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Change setting",
+        "links": [
+            "65932c8d86fc0971"
+        ],
+        "x": 800,
+        "y": 880,
+        "wires": [
+            [
+                "5e34d60c2fcb4a0e",
+                "c07b21e39cd8cf95"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "5e34d60c2fcb4a0e",
+        "type": "function",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Update settings variable",
+        "func": "let settings = global.get(\"settings\");\n\n// Edit setting based on topic\nswitch (msg.topic){\n    case \"readInterval\":\n        settings.readInterval = msg.payload;\n        break;\n    case \"currentSchedule\":\n        settings.currentSchedule = msg.payload;\n        break;\n    case \"targetHumidity\":\n        settings.targetHumidity = msg.payload;\n        break;\n    case \"overrideTemp\":\n        settings.overrideTemp = msg.payload;\n        break;\n    case \"doOverride\":\n        settings.doOverride = msg.payload;\n        break;\n    case \"setScheduleTemp\":\n        settings.scheduleTemps = {\n            ...settings.scheduleTemps,\n            [msg.payload.name]: msg.payload.value\n        };\n        break;\n}\n\nsettings.lastUpdated = new Date().toISOString();\nglobal.set(\"settings\", settings);\nmsg.payload = settings;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1070,
+        "y": 880,
+        "wires": [
+            [
+                "39c9c572b49079f0",
+                "47db3f90fc860f97",
+                "b5372bfa1767040b"
+            ]
+        ]
+    },
+    {
+        "id": "c07b21e39cd8cf95",
+        "type": "switch",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "readInterval",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 1010,
+        "y": 740,
+        "wires": [
+            [
+                "44de4f42254fa4f1"
+            ]
+        ]
+    },
+    {
+        "id": "47db3f90fc860f97",
+        "type": "link out",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Update UI",
+        "mode": "link",
+        "links": [
+            "4caaae394e1b89f9"
+        ],
+        "x": 1300,
+        "y": 820,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "394e5206ce5884d5",
+        "type": "function",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Set actuation function from file",
+        "func": "// msg.payload is a string of your function definition\nconst actuation = eval(\"(\" + msg.payload + \")\");\n\n// Save globally\nglobal.set(\"actuationLogic\", actuation);",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1330,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9999501394fd6530",
+        "type": "inject",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Every hour",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "3600",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 870,
+        "y": 540,
+        "wires": [
+            [
+                "4c5746a5fc12a872"
+            ]
+        ]
+    },
+    {
+        "id": "4c5746a5fc12a872",
+        "type": "file in",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Actuation script",
+        "filename": ".node-red/projects/SIT314-temp-control/actuation.js",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 1080,
+        "y": 540,
+        "wires": [
+            [
+                "394e5206ce5884d5"
+            ]
+        ]
+    },
+    {
+        "id": "c1fd270d7ff62e25",
+        "type": "debug",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Lambda actuation errors",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1530,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "cf60797ce0965468",
+        "type": "AWS Lambda",
+        "z": "0c04f1cb7a3a2d99",
+        "aws": "f23dfcfd8dbeb6a1",
+        "operation": "Invoke",
+        "LayerName": "",
+        "VersionNumber": "",
+        "StatementId": "",
+        "Action": "",
+        "Principal": "",
+        "FunctionName": "HVAC_actuation",
+        "Name": "",
+        "FunctionVersion": "",
+        "AllowedPublishers": "",
+        "Role": "",
+        "Code": "",
+        "CodeSigningConfigArn": "",
+        "UUID": "",
+        "Qualifier": "",
+        "Arn": "",
+        "InvokeArgs": "",
+        "Resource": "",
+        "Content": "",
+        "ReservedConcurrentExecutions": "",
+        "ProvisionedConcurrentExecutions": "",
+        "Tags": "",
+        "TagKeys": "",
+        "name": "Lambda Actuation",
+        "x": 1270,
+        "y": 1300,
+        "wires": [
+            [
+                "33b063a5785b5b7a"
+            ],
+            [
+                "c1fd270d7ff62e25"
+            ]
+        ]
+    },
+    {
+        "id": "dad30d0318c7f773",
+        "type": "function",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Get args",
+        "func": "const settings = global.get('settings');\nconst lastReadings = global.get('lastReadings');\n\n// Set data for DynamoDB\nconst data = {\n    building: \"building_01\",\n    timestamp: new Date().toISOString(),\n    readings: lastReadings\n}\n\nmsg.payload = JSON.stringify({ settings, data });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1080,
+        "y": 1300,
+        "wires": [
+            [
+                "cf60797ce0965468"
+            ]
+        ]
+    },
+    {
+        "id": "9fd31203eb14e35e",
+        "type": "json",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 1650,
+        "y": 1300,
+        "wires": [
+            [
+                "fcf3866ab73bb4f0"
+            ]
+        ]
+    },
+    {
+        "id": "33b063a5785b5b7a",
+        "type": "function",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Get payload",
+        "func": "const actions = msg.payload.Payload;\nmsg.payload = actions;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1490,
+        "y": 1300,
+        "wires": [
+            [
+                "9fd31203eb14e35e"
+            ]
+        ]
+    },
+    {
+        "id": "1139b1d6e56429e4",
+        "type": "ping",
+        "z": "0c04f1cb7a3a2d99",
+        "protocol": "Automatic",
+        "mode": "triggered",
+        "name": "Check connection (ping)",
+        "host": "www.google.com",
+        "timer": "20",
+        "inputs": 1,
+        "x": 1010,
+        "y": 1200,
+        "wires": [
+            [
+                "27bc4fa38358b753"
+            ]
+        ]
+    },
+    {
+        "id": "e194407fe6b1b42e",
+        "type": "link out",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Settings initialised",
+        "mode": "link",
+        "links": [
+            "9cec0b18d80ea07f"
+        ],
+        "x": 2030,
+        "y": 300,
+        "wires": [],
+        "l": true
+    },
+    {
+        "id": "27bc4fa38358b753",
+        "type": "switch",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "str"
+            },
+            {
+                "t": "neq",
+                "v": "0",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 1210,
+        "y": 1200,
+        "wires": [
+            [
+                "6bcb170967270ae6"
+            ],
+            [
+                "dad30d0318c7f773"
+            ]
+        ]
+    },
+    {
+        "id": "0e7f3aa6de9e0f86",
+        "type": "comment",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Initialisation",
+        "info": "This section reads settings from DynamoDB and a local script. It compares the dates, and uses the most recent as a global variable.",
+        "x": 850,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "02ff916ed18921fa",
+        "type": "comment",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Actuation",
+        "info": "",
+        "x": 720,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "cdf5a4f86d44aac4",
+        "type": "AWS DynamoDB",
+        "z": "0c04f1cb7a3a2d99",
+        "aws": "f23dfcfd8dbeb6a1",
+        "operation": "PutItem",
+        "Statements": "",
+        "RequestItems": "",
+        "TableName": "HVAC_Settings",
+        "BackupName": "",
+        "GlobalTableName": "",
+        "ReplicationGroup": "",
+        "AttributeDefinitions": "",
+        "KeySchema": "",
+        "BackupArn": "",
+        "Key": "",
+        "ExportArn": "",
+        "Statement": "",
+        "TransactStatements": "",
+        "TableArn": "",
+        "S3Bucket": "",
+        "ResourceArn": "",
+        "Item": "",
+        "TargetTableName": "",
+        "Tags": "",
+        "TransactItems": "",
+        "TagKeys": "",
+        "PointInTimeRecoverySpecification": "",
+        "ContributorInsightsAction": "",
+        "ReplicaUpdates": "",
+        "TimeToLiveSpecification": "",
+        "name": "",
+        "x": 1820,
+        "y": 940,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "b5372bfa1767040b",
+        "type": "AWS DynamoDB Converter",
+        "z": "0c04f1cb7a3a2d99",
+        "operation": "Marshall",
+        "wrapNumbers": false,
+        "convertEmptyValues": true,
+        "x": 1370,
+        "y": 940,
+        "wires": [
+            [
+                "4ed667aca6d70e63"
+            ]
+        ]
+    },
+    {
+        "id": "8c787afcbcac96b0",
+        "type": "comment",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Settings changes",
+        "info": "",
+        "x": 800,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "4ed667aca6d70e63",
+        "type": "change",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "Item",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1610,
+        "y": 940,
+        "wires": [
+            [
+                "cdf5a4f86d44aac4"
+            ]
+        ]
+    },
+    {
+        "id": "35dd01806d641a11",
+        "type": "AWS DynamoDB",
+        "z": "0c04f1cb7a3a2d99",
+        "aws": "f23dfcfd8dbeb6a1",
+        "operation": "GetItem",
+        "Statements": "",
+        "RequestItems": "",
+        "TableName": "HVAC_Settings",
+        "BackupName": "",
+        "GlobalTableName": "",
+        "ReplicationGroup": "",
+        "AttributeDefinitions": "",
+        "KeySchema": "",
+        "BackupArn": "",
+        "Key": "{\"building\": { \"S\": \"building_01\" }}",
+        "ExportArn": "",
+        "Statement": "",
+        "TransactStatements": "",
+        "TableArn": "",
+        "S3Bucket": "",
+        "ResourceArn": "",
+        "Item": "",
+        "TargetTableName": "",
+        "Tags": "",
+        "TransactItems": "",
+        "TagKeys": "",
+        "PointInTimeRecoverySpecification": "",
+        "ContributorInsightsAction": "",
+        "ReplicaUpdates": "",
+        "TimeToLiveSpecification": "",
+        "name": "Get AWS Settings",
+        "x": 1110,
+        "y": 200,
+        "wires": [
+            [
+                "7732da5e8c419354"
+            ],
+            [
+                "80730a19fdf9b0d8"
+            ]
+        ]
+    },
+    {
+        "id": "80730a19fdf9b0d8",
+        "type": "debug",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "AWS Load Settings Error",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1350,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "3be262a26ef61d6a",
+        "type": "AWS DynamoDB Converter",
+        "z": "0c04f1cb7a3a2d99",
+        "operation": "Unmarshall",
+        "wrapNumbers": false,
+        "convertEmptyValues": true,
+        "x": 1600,
+        "y": 220,
+        "wires": [
+            [
+                "0c2d535f6e4f95d0"
+            ]
+        ]
+    },
+    {
+        "id": "1a676118ac8771f4",
+        "type": "join",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "Merge",
+        "mode": "custom",
+        "build": "merged",
+        "property": "",
+        "propertyType": "full",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "2",
+        "count": "",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "num",
+        "reduceFixup": "",
+        "x": 1610,
+        "y": 300,
+        "wires": [
+            [
+                "f124a499c1310894"
+            ]
+        ]
+    },
+    {
+        "id": "7732da5e8c419354",
+        "type": "change",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.Item",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1340,
+        "y": 220,
+        "wires": [
+            [
+                "3be262a26ef61d6a"
+            ]
+        ]
+    },
+    {
+        "id": "0c2d535f6e4f95d0",
+        "type": "change",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "cloud",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1860,
+        "y": 220,
+        "wires": [
+            [
+                "1a676118ac8771f4"
+            ]
+        ]
+    },
+    {
+        "id": "3aa403b558b828ba",
+        "type": "change",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "local",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1410,
+        "y": 280,
+        "wires": [
+            [
+                "1a676118ac8771f4"
+            ]
+        ]
+    },
+    {
+        "id": "eb4758b4cca9d06c",
+        "type": "json",
+        "z": "0c04f1cb7a3a2d99",
+        "name": "to JS",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 1250,
+        "y": 280,
+        "wires": [
+            [
+                "3aa403b558b828ba"
+            ]
+        ]
+    }
+]
