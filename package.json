@@ -1,15 +1,22 @@
 {
-  "name": "dl",
-  "version": "1.0.0",
-  "description": "",
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "name": "node-red-project",
+  "description": "initially created for you by Node-RED 4.1.0",
+  "version": "0.0.1",
+  "private": true,
   "dependencies": {
-    "node-red": "^4.1.0"
+    "@cgjgh/node-red-dashboard-2-ui-scheduler": "~3.3.4",
+    "@flowfuse/node-red-dashboard": "~1.26.0",
+    "aws-sdk": "^2.1692.0",
+    "node-red-contrib-aws": "~0.7.0",
+    "node-red-contrib-boolean-logic-ultimate": "~1.1.27",
+    "node-red-contrib-buffer-parser": "^3.2.2",
+    "node-red-contrib-cpu": "~0.0.4",
+    "node-red-contrib-play-audio": "^2.5.0",
+    "node-red-contrib-simple-gate": "~0.5.2",
+    "node-red-node-pi-gpio": "^2.0.6",
+    "node-red-node-ping": "^0.3.3",
+    "node-red-node-random": "^0.4.1",
+    "node-red-node-serialport": "^2.0.3",
+    "node-red-node-smooth": "^0.1.2"
   }
 }

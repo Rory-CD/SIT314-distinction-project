@@ -1,0 +1,1 @@
+{"lastUpdated":"2025-09-28T07:17:16.565Z","currentSchedule":"workday","motionInterval":15,"readInterval":15,"targetHumidity":45,"room_01":{"tempOffset":-2},"room_02":{"tempOffset":3},"room_03":{"tempOffset":-2},"overrideTemp":20,"doOverride":false,"scheduleTemps":{"warmup":22,"workday":20,"evening":18,"night":14,"vacant":14}}
